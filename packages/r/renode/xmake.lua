@@ -5,17 +5,29 @@ package("renode")
     set_description("Open source simulation framework for embedded systems")
 
     if is_host("linux") then
-        if os.arch():find("arm64") then
+        if os.arch():find("arm64") or os.arch():find("aarch64") then
+            add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version).linux-arm64-portable.tar.gz")
+            add_versions("1.17.1", "b5f3a084a760d9efb27655bf0e6e030b81a1265801ea1104e0fdf0ca43b5100e")
+            -- legacy source
             add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version).linux-arm64-portable-dotnet.tar.gz")
             add_versions("1.16.0", "449e4add705c6c8282facbe36cdb61755c86db6d3c7dd056fcd82f5ec4e4999e")
         else
+            add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version).linux-portable.tar.gz")
+            add_versions("1.17.1", "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c")
+            -- legacy source
             add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version).linux-portable-dotnet.tar.gz")
             add_versions("1.16.0", "e676e4bfbafc4be6a2ee074a52d2e72ca0dc47433447839e47a160c42a3943cc")
         end
     elseif is_host("windows") then
+        add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version).windows-portable.zip")
+        add_versions("1.17.1", "226e7f984e9532847733ef3befe11063a225991e6ad7e7c1423d1f59edf2e744")
+        -- legacy source
         add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version).windows-portable-dotnet.zip")
         add_versions("1.16.0", "3aff885fbc6cae0f91a2bca5bca7be4f3107682b6d52f0e776fdd013044e58d6")
     elseif is_host("macosx") then
+        add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version).osx-arm64-portable.dmg")
+        add_versions("1.17.1", "4582bf2e2e7b9e413559dac9c87839cd4067c7da37890765011c692e44561e60")
+        -- legacy source
         add_urls("https://github.com/renode/renode/releases/download/v$(version)/renode-$(version)-dotnet.osx-arm64-portable.dmg")
         add_versions("1.16.0", "93e1037c16cabf67fbd345ca8d7a30182418aa006e0b993e258bcd09df81ba21")
     end
@@ -154,4 +166,3 @@ exec "%s" "$@"
     on_test(function (package)
         os.vrun("renode", {"--version"})
     end)
-

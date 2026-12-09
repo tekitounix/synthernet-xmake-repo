@@ -4,71 +4,82 @@ package("riscv32-esp")
     set_homepage("https://github.com/espressif/crosstool-NG")
     set_description("Espressif GCC toolchain for 32-bit RISC-V Espressif SoCs (ESP32-C2/C3/C5/C6/C61/H2/H21/P4)")
 
-    -- Versions map to upstream release tags `esp-<mapped>` from
-    -- https://github.com/espressif/crosstool-NG/releases (e.g. version
-    -- "14.2.0" maps to release tag "esp-14.2.0_20251107", archive prefix
-    -- "riscv32-esp-elf-14.2.0_20251107"). The pinned snapshot is the
-    -- toolchain recommended by ESP-IDF v5.5.3 (tools/tools.json, tool
-    -- "riscv32-esp-elf"); it ships both the
-    -- rv32imafc_zicsr_zifencei/ilp32f and
-    -- rv32imafc_zicsr_zifencei_xesppie/ilp32f multilibs used by ESP32-P4.
-    --
-    -- Host coverage (all upstream-provided hosts):
-    --   linux   x86_64 / aarch64(arm64) / armhf(armv*) / i386(i586)
-    --   macosx  x86_64 / arm64(aarch64)
-    --   windows x86_64(x64) / x86(i686)
-    -- linux armel (arm-linux-gnueabi) is also published upstream but
-    -- os.arch() cannot distinguish soft-float armel from armhf, so armv*
-    -- hosts resolve to the gnueabihf build.
     local version_map = {
+        ["16.2.0"] = "16.2.0_20261109",
+        ["15.3.0"] = "15.3.0_20261030",
         ["14.2.0"] = "14.2.0_20251107",
     }
 
-    local function esp_version(version)
-        return version_map[tostring(version)]
-    end
-
     if is_host("linux") then
         if os.arch():find("arm64") or os.arch():find("aarch64") then
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-aarch64-linux-gnu.tar.xz", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-aarch64-linux-gnu.tar.xz", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "eb4299b837f12c96c2fb19712ec8bf3e9737b4102b27522a9130613346a475a7")
+            add_versions("15.3.0", "026feb9937ad1d5a891bc849e62966f94130899cf5e49fda5f2d68113d5b108c")
             add_versions("14.2.0", "072a553453691fbd98fe82b6efa9a2fa6beb7d2c90aed4463353bc33378e83bf")
         elseif os.arch():find("arm") then
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-arm-linux-gnueabihf.tar.xz", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-arm-linux-gnueabihf.tar.xz", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "f7286425b483f242e7a23a56c8c4b84746ddda80ba9e33bc788ed61a01afa3ac")
+            add_versions("15.3.0", "b955c1ae5fcb5962f7d4b3cd6e764068803d9142e0f80d74082ebfd02d83d062")
             add_versions("14.2.0", "6e4bee2ec2c8e922a890b59731746853ea8f14e118fcd6ae5fa58fea5c1aa2eb")
         elseif os.arch():find("i[0-9]86") or os.arch() == "x86" then
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-i586-linux-gnu.tar.xz", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-i586-linux-gnu.tar.xz", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "3b471f032cda9afdaf423daa5d4a06fb3f76bae070ea6650477ab5419901de2a")
+            add_versions("15.3.0", "ec8cf05d1c5a8043578f9db8f0a3aad8de2a903c2dd35f36e5023841145758c5")
             add_versions("14.2.0", "402ed7d177e744916df8afc74c5e5a9cfd40557df07a6a7fc52b00917b15f97b")
         else
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-x86_64-linux-gnu.tar.xz", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-x86_64-linux-gnu.tar.xz", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "3d2c4207421b46e0b442ec294b4fed6ab8019f82e6d0c61d7e02b962c75cbcc0")
+            add_versions("15.3.0", "e1d78116f5b09fb87ea63ea4c3fa57a3bda0695260bb613cff5f1563a4d6e650")
             add_versions("14.2.0", "1d3a1b6a064686d9b77c4db7731f82e26c072e312e27969c45fe96410ecb2671")
         end
     elseif is_host("windows") then
         if os.arch() == "x86" then
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-i686-w64-mingw32.zip", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-i686-w64-mingw32.zip", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "9e9477c073b96c757c0305b97ba37e73a2c0ff7074f356500eca8317719d9c6b")
+            add_versions("15.3.0", "625a783dc0654b0e24f008c1ff59d44a671e3b49500e85c1702d2dc35d096e96")
             add_versions("14.2.0", "7670128df99adbdcbc99ebbdccda19347daf2fd191aab1eb22c24ae1c4d77226")
         else
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-x86_64-w64-mingw32.zip", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-x86_64-w64-mingw32.zip", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "96b611f0f91de7689f616e3feefd1ce555a81e419b2b313218759fe0788fea54")
+            add_versions("15.3.0", "f97e21dede012086952c9a02d6e1639b98e212d84a0432505df560e4dfc64f9b")
             add_versions("14.2.0", "373abecd1cdfd480b09b8659e319e636064f99fec46f635a05c5413e5f009c05")
         end
     elseif is_host("macosx") then
         if os.arch() ~= "arm64" then
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-x86_64-apple-darwin.tar.xz", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-x86_64-apple-darwin.tar.xz", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "0d85515bd4f67ce34a4edf079170f9525ce12a428765f119ea547d0fbda405a7")
+            add_versions("15.3.0", "2f16e7ef7a567bcb2d3668badd920fe7eca5c2d64bc9874119bd1ecc870d5516")
             add_versions("14.2.0", "d413836fa000f095d041a35950a45f82e2ff669995c8d6a09fa4d05e5c4ed258")
         else
-            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-aarch64-apple-darwin.tar.xz", {version = esp_version})
+            add_urls("https://github.com/espressif/crosstool-NG/releases/download/esp-$(version)/riscv32-esp-elf-$(version)-aarch64-apple-darwin.tar.xz", {version = function (version)
+                return version_map[tostring(version)] or tostring(version)
+            end})
+            add_versions("16.2.0", "668e41b490bebc9a8eb3a7faa8be825e53222921954f724a71726fcd396b38fd")
+            add_versions("15.3.0", "ea4ac05537eb3c95bd5782b97da259ee4554b1d43ca37b7942357b727b08cfee")
             add_versions("14.2.0", "cedfcdaf8f165bd3e11ca4ee46b71d5b561fab93407eb8203812f9c14b1c7714")
         end
     end
 
     on_load(function (package)
         local installdir = package:installdir()
-        local gcc = path.join(installdir, "bin", "riscv32-esp-elf-gcc")
-        if is_host("windows") then
-            gcc = gcc .. ".exe"
-        end
-        if not os.isdir(installdir) or not os.isfile(gcc) then
+        local check_bin = is_host("windows") and "riscv32-esp-elf-gcc.exe" or "riscv32-esp-elf-gcc"
+        if not os.isdir(installdir) or not os.isfile(path.join(installdir, "bin", check_bin)) then
             cprint("${green}[riscv32-esp]${clear} Preparing to install %s", package:version_str())
-            cprint("${green}[riscv32-esp]${clear} Expected download size: ~300MB")
+            cprint("${green}[riscv32-esp]${clear} Expected download size: ~140MB")
             cprint("${green}[riscv32-esp]${clear} Expected install size: ~1.5GB")
             cprint("${green}[riscv32-esp]${clear} Download may take several minutes depending on your connection...")
         end
@@ -96,7 +107,7 @@ package("riscv32-esp")
         end
     end)
 
-    on_install("linux", "windows", "macosx", function (package)
+    on_install("linux", "windows", "macosx", function(package)
         import("core.base.option")
 
         cprint("${green}[riscv32-esp]${clear} Installing %s...", package:version_str())

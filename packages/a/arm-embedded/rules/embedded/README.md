@@ -38,7 +38,7 @@ target("my-firmware")
     set_values("embedded.toolchain", "gcc")  -- or "llvm"
     set_values("embedded.optimize", "size")  -- size/speed/balanced/debug
     set_values("embedded.c_standard", "c11")
-    set_values("embedded.cxx_standard", "c++23")
+    set_values("embedded.cxx_standard", "c++26")
 ```
 
 ### 自動適用される C++ コンパイラフラグ

@@ -23,7 +23,7 @@ rule("host.test")
         -- Set default language standard if not specified
         local languages = target:get("languages")
         if not languages then
-            target:set("languages", "c++23")
+            target:set("languages", "c++26")
         end
         
         -- Mark as test for discovery

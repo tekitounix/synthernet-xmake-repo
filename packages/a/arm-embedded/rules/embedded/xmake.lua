@@ -395,6 +395,19 @@ Example:
         target:data_set("embedded_has_fpu", core_config.fpu ~= nil)
         
         -- Add toolchain-specific include paths
+        local function sort_version_dirs(dirs)
+            table.sort(dirs, function (a, b)
+                local va, vb = {}, {}
+                for n in path.filename(a):gmatch("%d+") do table.insert(va, tonumber(n)) end
+                for n in path.filename(b):gmatch("%d+") do table.insert(vb, tonumber(n)) end
+                for i = 1, math.max(#va, #vb) do
+                    local na = va[i] or 0
+                    local nb = vb[i] or 0
+                    if na ~= nb then return na < nb end
+                end
+                return a < b
+            end)
+        end
         if toolchain == "gcc-arm" then
             -- Add GCC-specific include paths
             local gcc_package = toolchain_data.PACKAGE_PATHS["gcc-arm"]
@@ -402,7 +415,7 @@ Example:
             if os.isdir(gcc_path) then
                 local versions = os.dirs(path.join(gcc_path, "*"))
                 if #versions > 0 then
-                    table.sort(versions)
+                    sort_version_dirs(versions)
                     local latest = versions[#versions]
                     local installs = os.dirs(path.join(latest, "*"))
                     if #installs > 0 then
@@ -413,7 +426,7 @@ Example:
                         if os.isdir(gcc_inc_base) then
                             local gcc_versions = os.dirs(path.join(gcc_inc_base, "*"))
                             if #gcc_versions > 0 then
-                                table.sort(gcc_versions)
+                                sort_version_dirs(gcc_versions)
                                 local latest_version_path = gcc_versions[#gcc_versions]
 
                                 -- Add C++ include paths (order matches arm-none-eabi-g++ -v output)
@@ -441,7 +454,7 @@ Example:
                         if os.isdir(gcc_lib_base) then
                             local gcc_lib_versions = os.dirs(path.join(gcc_lib_base, "*"))
                             if #gcc_lib_versions > 0 then
-                                table.sort(gcc_lib_versions)
+                                sort_version_dirs(gcc_lib_versions)
                                 local gcc_lib_ver = gcc_lib_versions[#gcc_lib_versions]
                                 local builtins = path.join(gcc_lib_ver, "include")
                                 if os.isdir(builtins) then
@@ -470,7 +483,7 @@ Example:
             if os.isdir(llvm_path) then
                 local versions = os.dirs(path.join(llvm_path, "*"))
                 if #versions > 0 then
-                    table.sort(versions)
+                    sort_version_dirs(versions)
                     local latest = versions[#versions]
                     local installs = os.dirs(path.join(latest, "*"))
                     if #installs > 0 then
@@ -510,7 +523,7 @@ Example:
                                     if os.isdir(clang_lib_dir) then
                                         local clang_versions = os.dirs(path.join(clang_lib_dir, "*"))
                                         if #clang_versions > 0 then
-                                            table.sort(clang_versions)
+                                            sort_version_dirs(clang_versions)
                                             local latest_clang_version = clang_versions[#clang_versions]
                                             local clang_inc = path.join(latest_clang_version, "include")
                                             if os.isdir(clang_inc) then
@@ -686,6 +699,19 @@ Example:
         local outputs = target:values("embedded.outputs") or {"elf", "hex", "bin", "map"}
         
         -- Get toolchain version info
+        local function sort_version_dirs(dirs)
+            table.sort(dirs, function (a, b)
+                local va, vb = {}, {}
+                for n in path.filename(a):gmatch("%d+") do table.insert(va, tonumber(n)) end
+                for n in path.filename(b):gmatch("%d+") do table.insert(vb, tonumber(n)) end
+                for i = 1, math.max(#va, #vb) do
+                    local na = va[i] or 0
+                    local nb = vb[i] or 0
+                    if na ~= nb then return na < nb end
+                end
+                return a < b
+            end)
+        end
         local toolchain_display = toolchain
         if toolchain == "gcc-arm" then
             -- Use xmake package directory for gcc-arm
@@ -694,7 +720,7 @@ Example:
             if os.isdir(gcc_path) then
                 local versions = os.dirs(path.join(gcc_path, "*"))
                 if #versions > 0 then
-                    table.sort(versions)
+                    sort_version_dirs(versions)
                     -- os.dirs returns full paths, so extract just the version directory name
                     local version_dir = versions[#versions]
                     local version = path.filename(version_dir)
@@ -730,7 +756,7 @@ Example:
             if os.isdir(clang_path) then
                 local versions = os.dirs(path.join(clang_path, "*"))
                 if #versions > 0 then
-                    table.sort(versions)
+                    sort_version_dirs(versions)
                     -- os.dirs returns full paths, so extract just the version directory name
                     local version_dir = versions[#versions]
                     local version = path.filename(version_dir)
@@ -928,6 +954,19 @@ Example:
         local output_formats = target:values("embedded.outputs") or {"elf", "hex", "bin", "map"}
         
         -- Find objcopy tool
+        local function sort_version_dirs(dirs)
+            table.sort(dirs, function (a, b)
+                local va, vb = {}, {}
+                for n in path.filename(a):gmatch("%d+") do table.insert(va, tonumber(n)) end
+                for n in path.filename(b):gmatch("%d+") do table.insert(vb, tonumber(n)) end
+                for i = 1, math.max(#va, #vb) do
+                    local na = va[i] or 0
+                    local nb = vb[i] or 0
+                    if na ~= nb then return na < nb end
+                end
+                return a < b
+            end)
+        end
         local objcopy_cmd = nil
         if toolchain == "clang-arm" then
             -- Use llvm-objcopy
@@ -936,7 +975,7 @@ Example:
             if os.isdir(llvm_path) then
                 local versions = os.dirs(path.join(llvm_path, "*"))
                 if #versions > 0 then
-                    table.sort(versions)
+                    sort_version_dirs(versions)
                     local latest = versions[#versions]
                     local installs = os.dirs(path.join(latest, "*"))
                     if #installs > 0 then
@@ -1002,7 +1041,7 @@ Example:
             if os.isdir(llvm_path) then
                 local versions = os.dirs(path.join(llvm_path, "*"))
                 if #versions > 0 then
-                    table.sort(versions)
+                    sort_version_dirs(versions)
                     local latest = versions[#versions]
                     local installs = os.dirs(path.join(latest, "*"))
                     if #installs > 0 then

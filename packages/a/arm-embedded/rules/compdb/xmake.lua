@@ -247,7 +247,7 @@ rule("embedded.compdb")
             local function is_cross_sysinclude(dir)
                 if dir:find("arm%-none%-eabi") then return true end
                 if dir:find("gcc%-arm") then return true end
-                if dir:find("riscv") and dir:find("none%-elf") then return true end
+                if dir:find("riscv") then return true end
                 return false
             end
 
@@ -631,7 +631,7 @@ rule("embedded.compdb")
                         for _, f in ipairs(inc_flag_list) do
                             table.insert(args, f)
                         end
-                        table.insert(args, "-std=c++23")
+                        table.insert(args, "-std=c++26")
                         table.insert(args, "-x")
                         table.insert(args, "c++-header")
                         table.insert(args, hdr)

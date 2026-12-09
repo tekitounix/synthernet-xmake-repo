@@ -96,9 +96,10 @@ return { key = "value" }  -- return 不可
 
 | パッケージ | Provider | ソース | 登録バージョン |
 |-----------|----------|--------|---------------|
-| `clang-arm` | `github-release` | `ARM-software/LLVM-embedded-toolchain-for-Arm` | 19.1.5, 19.1.1, 18.1.3 |
-| `gcc-arm` | `http-direct` | `armkeil.blob.core.windows.net` | 14.3.1, 14.2.1 |
-| `renode` | `github-release` | `renode/renode` | 1.16.0 |
+| `clang-arm` | `github-release` | `ARM-software/LLVM-embedded-toolchain-for-Arm` | 23.1.0, 22.1.0, 21.1.1, 21.1.0, 20.1.0, 19.1.5, 19.1.1, 18.1.3 |
+| `gcc-arm` | `http-direct` | `gitlab.arm.com/tooling/gnu-toolchains-for-arm` (15.x+) / `armkeil.blob.core.windows.net` (14.x) | 15.3.2, 15.3.1, 14.3.1, 14.2.1 |
+| `riscv32-esp` | `github-release` | `espressif/crosstool-NG` | 16.2.0, 15.3.0, 14.2.0 |
+| `renode` | `github-release` | `renode/renode` | 1.17.1, 1.16.0 |
 
 ### 2.2 対象外
 

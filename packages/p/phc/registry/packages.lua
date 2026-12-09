@@ -1,0 +1,296 @@
+{
+    _meta = {
+        schema_version = 2,
+        description = "synthernet package registry — single source of truth"
+    },
+    ["clang-arm"] = {
+        type = "github-release",
+        repo = "ARM-software/LLVM-embedded-toolchain-for-Arm",
+        tag_pattern = "release-%(version)",
+        fallback_tag_pattern = "preview-%(version)",
+        source_overrides = {
+            {
+                version_ge = "20.0.0",
+                repo = "arm/arm-toolchain",
+                tag_pattern = "release-%(version)-ATfE",
+                fallback_tag_pattern = false,
+                discover_from = true,
+                assets = {
+                    ["linux-aarch64"] = "ATfE-%(version)-Linux-AArch64.tar.xz",
+                    ["linux-x86_64"] = "ATfE-%(version)-Linux-x86_64.tar.xz",
+                    ["macos-universal"] = "ATfE-%(version)-Darwin-universal.dmg",
+                    ["windows-x86_64"] = "ATfE-%(version)-Windows-x86_64.zip",
+                },
+            },
+        },
+        versions = {"23.1.0", "22.1.0", "21.1.1", "21.1.0", "20.1.0", "19.1.5", "19.1.1", "18.1.3"},
+        assets = {
+            ["linux-aarch64"] = "LLVM-ET-Arm-%(version)-Linux-AArch64.tar.xz",
+            ["linux-x86_64"] = "LLVM-ET-Arm-%(version)-Linux-x86_64.tar.xz",
+            ["macos-universal"] = "LLVM-ET-Arm-%(version)-Darwin-universal.dmg",
+            ["windows-x86_64"] = "LLVM-ET-Arm-%(version)-Windows-x86_64.zip",
+        },
+        metadata = {
+            kind = "toolchain",
+            homepage = "https://github.com/arm/arm-toolchain",
+            description = "Arm Toolchain for Embedded (LLVM/Clang for 32-bit Arm embedded targets)",
+        },
+        install = "toolchain-archive",
+        install_config = {
+            bin_verify = {"clang --version", "clang --target=arm-none-eabi --version"},
+            toolchain_def = "toolchains/xmake.lua",
+            bin_check = "clang",
+            dmg_search_pattern = {"ATfE", "LLVM%-ET%-Arm"},
+            download_size = "~200MB",
+            install_size = "~800MB",
+        },
+        hashes = {
+            ["23.1.0"] = {
+                ["linux-aarch64"] = "df3b055d05659d8fda710d820e6c1ceff7bca3234c5067abe82a16e781d8de99",
+                ["linux-x86_64"] = "a7be511613af15151c93961ad39c8cf9ae6889a453c8b547f42f4051a416dc8e",
+                ["macos-universal"] = "6b7ec8861cd7afdd0f872eed661cf87a6ffd289289de314df53b9a43b0547e00",
+                ["windows-x86_64"] = "f1aec4fd8ae5c74186c00f620a8c1eea9d03d4d51db2eba5bcd4e707b4c19fe7",
+            },
+            ["22.1.0"] = {
+                ["linux-aarch64"] = "ca73e75963bb90c4bc66d67b1875a05e120a8a4febf3db0ad5f09330fbffda17",
+                ["linux-x86_64"] = "e2e9e637bba097ba6e4bae6982883fe705ffd7e8c3a7dc876964835ef1c7a724",
+                ["macos-universal"] = "5995831648b31b7f5c9064a9de20e7fc629013dd1ffa242ba037c645c44e4de5",
+                ["windows-x86_64"] = "9db55e43d5fdb1619692259897bf1e64f61da82a558827aae6928a2ccb39d348",
+            },
+            ["21.1.1"] = {
+                ["linux-aarch64"] = "dfd93d7c79f26667f4baf7f388966aa4cbfd938bc5cbcf0ae064553faf3e9604",
+                ["linux-x86_64"] = "fd7fcc2eb4c88c53b71c45f9c6aa83317d45da5c1b51b0720c66f1ac70151e6e",
+                ["macos-universal"] = "2173cdb297ead08965ae1a34e4e92389b9024849b4ff4eb875652ff9667b7b2a",
+                ["windows-x86_64"] = "12e21352acd6ce514df77b6c9ff77e20978cbb44d4c7f922bd44c60594869460",
+            },
+            ["21.1.0"] = {
+                ["linux-aarch64"] = "04969ac437ff659f2b35e73bf4be857b2ec5bb22a2025cfba28c51aab6d51d69",
+                ["linux-x86_64"] = "40b59c426e4057fbfde3260939fa67f240312661bd96c96be752033a69d41c6e",
+                ["macos-universal"] = "a310b4e8603bc25d71444d8a70e8ee9c2362cb4c8f4dcdb91a35fa371b45f425",
+                ["windows-x86_64"] = "dc9aa044e68614fbf3251cddd42447819480d9a2f3de50cd9be7d76ad8f3523e",
+            },
+            ["20.1.0"] = {
+                ["linux-aarch64"] = "2fa9220f64097b71c07e6de2917f33fda1bb736964730786e90a430fdc0fa6be",
+                ["linux-x86_64"] = "c1179396608c07bf68f3014923cfdfcd11c8402a3732f310c23d07c9a726b275",
+                ["macos-universal"] = "11505eed22ceafcb52ef3d678a0640c67af92f511a9dd14309a44a766fafd703",
+                ["windows-x86_64"] = "0214ad4283c3b487bc96705121d06c74d6643ce3c2b3a1bad5e7c42789fe3c8f",
+            },
+            ["19.1.5"] = {
+                ["linux-aarch64"] = "5e2f6b8c77464371ae2d7445114b4bdc19f56138e8aa864495181b52f57d0b85",
+                ["linux-x86_64"] = "34ee877aadc78c5e9f067e603a1bc9745ed93ca7ae5dbfc9b4406508dc153920",
+                ["macos-universal"] = "0451e67dc9a9066c17f746c26654962fa3889d4df468db1245d1bae69438eaf5",
+                ["windows-x86_64"] = "f4b26357071a5bae0c1dfe5e0d5061595a8cc1f5d921b6595cc3b269021384eb",
+            },
+            ["19.1.1"] = {
+                ["linux-aarch64"] = "0172cf1768072a398572cb1fc0bb42551d60181b3280f12c19401d94ca5162e6",
+                ["linux-x86_64"] = "f659c625302f6d3fb50f040f748206f6fd6bb1fc7e398057dd2deaf1c1f5e8d1",
+                ["macos-universal"] = "32c9253ab05e111cffc1746864a3e1debffb7fbb48631da88579e4f830fca163",
+                ["windows-x86_64"] = "3bf972ecff428cf9398753f7f2bef11220a0bfa4119aabdb1b6c8c9608105ee4",
+            },
+            ["18.1.3"] = {
+                ["linux-aarch64"] = "47cd08804e22cdd260be43a00b632f075c3e1ad5a2636537c5589713ab038505",
+                ["linux-x86_64"] = "7afae248ac33f7daee95005d1b0320774d8a5495e7acfb9bdc9475d3ad400ac9",
+                ["macos-universal"] = "2864324ddff4d328e4818cfcd7e8c3d3970e987edf24071489f4182b80187a48",
+                ["windows-x86_64"] = "3013dcf1dba425b644e64cb4311b9b7f6ff26df01ba1fcd943105d6bb2a6e68b",
+            },
+        }
+    },
+    ["gcc-arm"] = {
+        type = "http-direct",
+        base_url = "https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu/%(mapped_version)/binrel",
+        update_check = {
+            type = "gitlab-arm-readme",
+            url = "https://gitlab.arm.com/tooling/gnu-toolchains-for-arm/-/raw/main/README.md",
+            min_version = "14.2.1",
+        },
+        source_overrides = {
+            {
+                version_ge = "15.0.0",
+                base_url = "https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/%(mapped_version)",
+            },
+        },
+        versions = {"15.3.2", "15.3.1", "14.3.1", "14.2.1"},
+        version_map = {
+            ["15.3.2"] = "15.3.rel2",
+            ["15.3.1"] = "15.3.rel1",
+            ["14.3.1"] = "14.3.rel1",
+            ["14.2.1"] = "14.2.rel1",
+        },
+        assets = {
+            ["linux-aarch64"] = "arm-gnu-toolchain-%(mapped_version)-aarch64-arm-none-eabi.tar.xz",
+            ["linux-x86_64"] = "arm-gnu-toolchain-%(mapped_version)-x86_64-arm-none-eabi.tar.xz",
+            ["macos-arm64"] = "arm-gnu-toolchain-%(mapped_version)-darwin-arm64-arm-none-eabi.tar.xz",
+            ["macos-x86_64"] = "arm-gnu-toolchain-%(mapped_version)-darwin-x86_64-arm-none-eabi.tar.xz",
+            ["windows-x86"] = "arm-gnu-toolchain-%(mapped_version)-mingw-w64-i686-arm-none-eabi.zip",
+            ["windows-x86_64"] = "arm-gnu-toolchain-%(mapped_version)-mingw-w64-x86_64-arm-none-eabi.zip",
+        },
+        exclusions = {
+            ["15.3.2"] = {"macos-x86_64"},
+            ["15.3.1"] = {"macos-x86_64"},
+            ["14.3.1"] = {"macos-x86_64"},
+        },
+        metadata = {
+            kind = "toolchain",
+            homepage = "https://gitlab.arm.com/tooling/gnu-toolchains-for-arm",
+            description = "Arm GNU Toolchain (arm-none-eabi)",
+        },
+        install = "toolchain-archive",
+        install_config = {
+            bin_verify = {"arm-none-eabi-gcc --version", "arm-none-eabi-gcc --target-help"},
+            toolchain_def = "toolchains/xmake.lua",
+            bin_check = "arm-none-eabi-gcc",
+            download_size = "~150MB",
+            install_size = "~1GB",
+        },
+        hashes = {
+            ["15.3.2"] = {
+                ["linux-aarch64"] = "a0dc18893171d39dec82fd8d57eeab3da836fd3df4b61978db3eccbf4a6bb948",
+                ["linux-x86_64"] = "463df9665c246fa13bab2102115bbf83440661b6eb70b44f3dfd4712ca30037a",
+                ["macos-arm64"] = "f011e4832046155f06408dda6b252b21b139a8159c8529802227371f06656c60",
+                ["windows-x86"] = "93bfdac2fc5f8ed86db08689ca23fc18603efda299afd61b50f346494da6bc19",
+                ["windows-x86_64"] = "0daff4141d4f62ad1e9794ca8bd430ef730f07fd78f6d71d2ffdffc21db8cb9e",
+            },
+            ["15.3.1"] = {
+                ["linux-aarch64"] = "06979e0c8171de58e5dc2a2b2019330a290f30930f27728af98a83e1a7369b3a",
+                ["linux-x86_64"] = "563bebb2b97d53382b956d6ee1fe61e2cae26699901417234a37df505ef9b5fa",
+                ["macos-arm64"] = "376808a59ca209c1413236f1c6a509e33da4b29857ab28642b9927cf3048af55",
+                ["windows-x86"] = "f1941b026f7a5383cf69ad09640dd4ef3e1479d612fd77c2c24cd820cf5c279d",
+                ["windows-x86_64"] = "b85669d3408e2ae713b17b0cc59bc4ea26369a7f2bd19108fd11df7095f159e6",
+            },
+            ["14.3.1"] = {
+                ["linux-aarch64"] = "2d465847eb1d05f876270494f51034de9ace9abe87a4222d079f3360240184d3",
+                ["linux-x86_64"] = "8f6903f8ceb084d9227b9ef991490413014d991874a1e34074443c2a72b14dbd",
+                ["macos-arm64"] = "30f4d08b219190a37cded6aa796f4549504902c53cfc3c7e044a8490b6eba1f7",
+                ["windows-x86"] = "836ebe51fd71b6542dd7884c8fb2011192464b16c28e4b38fddc9350daba5ee8",
+                ["windows-x86_64"] = "864c0c8815857d68a1bbba2e5e2782255bb922845c71c97636004a3d74f60986",
+            },
+            ["14.2.1"] = {
+                ["linux-aarch64"] = "87330bab085dd8749d4ed0ad633674b9dc48b237b61069e3b481abd364d0a684",
+                ["linux-x86_64"] = "62a63b981fe391a9cbad7ef51b17e49aeaa3e7b0d029b36ca1e9c3b2a9b78823",
+                ["macos-arm64"] = "c7c78ffab9bebfce91d99d3c24da6bf4b81c01e16cf551eb2ff9f25b9e0a3818",
+                ["macos-x86_64"] = "2d9e717dd4f7751d18936ae1365d25916534105ebcb7583039eff1092b824505",
+                ["windows-x86"] = "6facb152ce431ba9a4517e939ea46f057380f8f1e56b62e8712b3f3b87d994e1",
+                ["windows-x86_64"] = "f074615953f76036e9a51b87f6577fdb4ed8e77d3322a6f68214e92e7859888f",
+            },
+        }
+    },
+    ["renode"] = {
+        type = "github-release",
+        repo = "renode/renode",
+        tag_pattern = "v%(version)",
+        source_overrides = {
+            {
+                version_ge = "1.17.0",
+                discover_from = true,
+                assets = {
+                    ["linux-aarch64"] = "renode-%(version).linux-arm64-portable.tar.gz",
+                    ["linux-x86_64"] = "renode-%(version).linux-portable.tar.gz",
+                    ["macos-arm64"] = "renode-%(version).osx-arm64-portable.dmg",
+                    ["windows-portable"] = "renode-%(version).windows-portable.zip",
+                },
+            },
+        },
+        versions = {"1.17.1", "1.16.0"},
+        assets = {
+            ["linux-aarch64"] = "renode-%(version).linux-arm64-portable-dotnet.tar.gz",
+            ["linux-x86_64"] = "renode-%(version).linux-portable-dotnet.tar.gz",
+            ["macos-arm64"] = "renode-%(version)-dotnet.osx-arm64-portable.dmg",
+            ["windows-portable"] = "renode-%(version).windows-portable-dotnet.zip",
+        },
+        metadata = {
+            kind = "binary",
+            homepage = "https://renode.io/",
+            description = "Open source simulation framework for embedded systems",
+        },
+        install = "binary-app",
+        install_config = {
+            bin_verify = {"renode --version"},
+            wrapper = {
+                name = "renode",
+                windows_name = "Renode.exe",
+            },
+            macos_app = "Renode.app/Contents/MacOS",
+        },
+        hashes = {
+            ["1.17.1"] = {
+                ["linux-aarch64"] = "b5f3a084a760d9efb27655bf0e6e030b81a1265801ea1104e0fdf0ca43b5100e",
+                ["linux-x86_64"] = "ac94177678f0ad8f76f0a95bb1b8ad666b448d9a71545b1a06c80b3a847f8d9c",
+                ["macos-arm64"] = "4582bf2e2e7b9e413559dac9c87839cd4067c7da37890765011c692e44561e60",
+                ["windows-portable"] = "226e7f984e9532847733ef3befe11063a225991e6ad7e7c1423d1f59edf2e744",
+            },
+            ["1.16.0"] = {
+                ["linux-aarch64"] = "449e4add705c6c8282facbe36cdb61755c86db6d3c7dd056fcd82f5ec4e4999e",
+                ["linux-x86_64"] = "e676e4bfbafc4be6a2ee074a52d2e72ca0dc47433447839e47a160c42a3943cc",
+                ["macos-arm64"] = "93e1037c16cabf67fbd345ca8d7a30182418aa006e0b993e258bcd09df81ba21",
+                ["windows-portable"] = "3aff885fbc6cae0f91a2bca5bca7be4f3107682b6d52f0e776fdd013044e58d6",
+            },
+        }
+    },
+    ["riscv32-esp"] = {
+        type = "github-release",
+        repo = "espressif/crosstool-NG",
+        tag_pattern = "esp-%(mapped_version)",
+        tag_regex = "^esp%-(%d+%.%d+%.%d+)_(%d+)$",
+        versions = {"16.2.0", "15.3.0", "14.2.0"},
+        version_map = {
+            ["16.2.0"] = "16.2.0_20261109",
+            ["15.3.0"] = "15.3.0_20261030",
+            ["14.2.0"] = "14.2.0_20251107",
+        },
+        assets = {
+            ["linux-aarch64"] = "riscv32-esp-elf-%(mapped_version)-aarch64-linux-gnu.tar.xz",
+            ["linux-armhf"] = "riscv32-esp-elf-%(mapped_version)-arm-linux-gnueabihf.tar.xz",
+            ["linux-i586"] = "riscv32-esp-elf-%(mapped_version)-i586-linux-gnu.tar.xz",
+            ["linux-x86_64"] = "riscv32-esp-elf-%(mapped_version)-x86_64-linux-gnu.tar.xz",
+            ["macos-arm64"] = "riscv32-esp-elf-%(mapped_version)-aarch64-apple-darwin.tar.xz",
+            ["macos-x86_64"] = "riscv32-esp-elf-%(mapped_version)-x86_64-apple-darwin.tar.xz",
+            ["windows-x86"] = "riscv32-esp-elf-%(mapped_version)-i686-w64-mingw32.zip",
+            ["windows-x86_64"] = "riscv32-esp-elf-%(mapped_version)-x86_64-w64-mingw32.zip",
+        },
+        metadata = {
+            kind = "toolchain",
+            homepage = "https://github.com/espressif/crosstool-NG",
+            description = "Espressif GCC toolchain for 32-bit RISC-V Espressif SoCs (ESP32-C2/C3/C5/C6/C61/H2/H21/P4)",
+        },
+        install = "toolchain-archive",
+        install_config = {
+            bin_verify = {"riscv32-esp-elf-gcc --version", "riscv32-esp-elf-gcc -print-multi-lib"},
+            toolchain_def = "toolchains/xmake.lua",
+            bin_check = "riscv32-esp-elf-gcc",
+            download_size = "~140MB",
+            install_size = "~1.5GB",
+        },
+        hashes = {
+            ["16.2.0"] = {
+                ["linux-aarch64"] = "eb4299b837f12c96c2fb19712ec8bf3e9737b4102b27522a9130613346a475a7",
+                ["linux-armhf"] = "f7286425b483f242e7a23a56c8c4b84746ddda80ba9e33bc788ed61a01afa3ac",
+                ["linux-i586"] = "3b471f032cda9afdaf423daa5d4a06fb3f76bae070ea6650477ab5419901de2a",
+                ["linux-x86_64"] = "3d2c4207421b46e0b442ec294b4fed6ab8019f82e6d0c61d7e02b962c75cbcc0",
+                ["macos-arm64"] = "668e41b490bebc9a8eb3a7faa8be825e53222921954f724a71726fcd396b38fd",
+                ["macos-x86_64"] = "0d85515bd4f67ce34a4edf079170f9525ce12a428765f119ea547d0fbda405a7",
+                ["windows-x86"] = "9e9477c073b96c757c0305b97ba37e73a2c0ff7074f356500eca8317719d9c6b",
+                ["windows-x86_64"] = "96b611f0f91de7689f616e3feefd1ce555a81e419b2b313218759fe0788fea54",
+            },
+            ["15.3.0"] = {
+                ["linux-aarch64"] = "026feb9937ad1d5a891bc849e62966f94130899cf5e49fda5f2d68113d5b108c",
+                ["linux-armhf"] = "b955c1ae5fcb5962f7d4b3cd6e764068803d9142e0f80d74082ebfd02d83d062",
+                ["linux-i586"] = "ec8cf05d1c5a8043578f9db8f0a3aad8de2a903c2dd35f36e5023841145758c5",
+                ["linux-x86_64"] = "e1d78116f5b09fb87ea63ea4c3fa57a3bda0695260bb613cff5f1563a4d6e650",
+                ["macos-arm64"] = "ea4ac05537eb3c95bd5782b97da259ee4554b1d43ca37b7942357b727b08cfee",
+                ["macos-x86_64"] = "2f16e7ef7a567bcb2d3668badd920fe7eca5c2d64bc9874119bd1ecc870d5516",
+                ["windows-x86"] = "625a783dc0654b0e24f008c1ff59d44a671e3b49500e85c1702d2dc35d096e96",
+                ["windows-x86_64"] = "f97e21dede012086952c9a02d6e1639b98e212d84a0432505df560e4dfc64f9b",
+            },
+            ["14.2.0"] = {
+                ["linux-aarch64"] = "072a553453691fbd98fe82b6efa9a2fa6beb7d2c90aed4463353bc33378e83bf",
+                ["linux-armhf"] = "6e4bee2ec2c8e922a890b59731746853ea8f14e118fcd6ae5fa58fea5c1aa2eb",
+                ["linux-i586"] = "402ed7d177e744916df8afc74c5e5a9cfd40557df07a6a7fc52b00917b15f97b",
+                ["linux-x86_64"] = "1d3a1b6a064686d9b77c4db7731f82e26c072e312e27969c45fe96410ecb2671",
+                ["macos-arm64"] = "cedfcdaf8f165bd3e11ca4ee46b71d5b561fab93407eb8203812f9c14b1c7714",
+                ["macos-x86_64"] = "d413836fa000f095d041a35950a45f82e2ff669995c8d6a09fa4d05e5c4ed258",
+                ["windows-x86"] = "7670128df99adbdcbc99ebbdccda19347daf2fd191aab1eb22c24ae1c4d77226",
+                ["windows-x86_64"] = "373abecd1cdfd480b09b8659e319e636064f99fec46f635a05c5413e5f009c05",
+            },
+        }
+    },
+}

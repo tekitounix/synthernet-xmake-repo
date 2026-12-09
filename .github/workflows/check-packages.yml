@@ -1,0 +1,92 @@
+name: Package Health & Toolchain Auto-Update
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Check specific package (blank = all)'
+        required: false
+        type: string
+      auto_update:
+        description: 'Auto-update packages and open PR'
+        required: false
+        type: boolean
+        default: true
+
+env:
+  PHC_DIR: packages/p/phc
+  PACKAGES_DIR: packages
+
+jobs:
+  check-and-update:
+    name: Validate, Check Upstream & Auto-Update
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      - name: Install PHC plugin
+        run: |
+          mkdir -p ~/.xmake/plugins/phc
+          cp -r "${PHC_DIR}"/plugins/phc/* ~/.xmake/plugins/phc/
+          cp -r "${PHC_DIR}"/registry ~/.xmake/plugins/phc/
+
+      - name: Validate registry and generated xmake.lua parity
+        run: |
+          xmake phc -r "${PHC_DIR}/registry/packages.lua" --packages-dir "${PACKAGES_DIR}" validate
+          xmake phc -r "${PHC_DIR}/registry/packages.lua" --packages-dir "${PACKAGES_DIR}" -n generate | tee gen.txt
+          if grep -q "would be updated\|would be created" gen.txt; then
+            echo "::error::Generated xmake.lua out of date. Run 'xmake phc generate'."
+            exit 1
+          fi
+
+      - name: Check upstream updates
+        id: updates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_PACKAGE: ${{ inputs.package }}
+        run: |
+          ARGS=(-r "${PHC_DIR}/registry/packages.lua" -o update-report.json)
+          if [ -n "${INPUT_PACKAGE}" ]; then
+            ARGS+=(-p "${INPUT_PACKAGE}")
+          fi
+          xmake phc "${ARGS[@]}" check-updates
+          HAS=$(python3 -c "import json; print('true' if json.load(open('update-report.json')).get('has_updates') else 'false')")
+          echo "has_updates=$HAS" >> "$GITHUB_OUTPUT"
+
+      - name: Auto-update registry & regenerate xmake.lua
+        if: steps.updates.outputs.has_updates == 'true' && (github.event_name == 'schedule' || inputs.auto_update == true)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_PACKAGE: ${{ inputs.package }}
+        run: |
+          ARGS=(-r "${PHC_DIR}/registry/packages.lua" --packages-dir "${PACKAGES_DIR}")
+          if [ -n "${INPUT_PACKAGE}" ]; then
+            ARGS+=(-p "${INPUT_PACKAGE}")
+          fi
+          xmake phc "${ARGS[@]}" update-package
+
+      - name: Create Pull Request for new toolchain releases
+        if: steps.updates.outputs.has_updates == 'true' && (github.event_name == 'schedule' || inputs.auto_update == true)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/phc/toolchain-auto-update
+          commit-message: 'chore(packages): auto-update upstream toolchains via PHC'
+          title: 'chore(packages): auto-update upstream toolchains via PHC'
+          body: |
+            Automated upstream toolchain discovery and SHA-256 recipe regeneration via `xmake phc update-package`.
+          delete-branch: true

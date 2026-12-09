@@ -37,7 +37,18 @@ toolchain("riscv32-esp")
         if os.isdir(pkg_path) then
             local versions = os.dirs(path.join(pkg_path, "*"))
             if #versions > 0 then
-                table.sort(versions)
+                table.sort(versions, function (a, b)
+                    local na, nb = path.filename(a), path.filename(b)
+                    local pa, pb = {}, {}
+                    for d in na:gmatch("(%d+)") do table.insert(pa, tonumber(d)) end
+                    for d in nb:gmatch("(%d+)") do table.insert(pb, tonumber(d)) end
+                    if #pa == 0 or #pb == 0 then return na < nb end
+                    for i = 1, math.max(#pa, #pb) do
+                        local va, vb = pa[i] or 0, pb[i] or 0
+                        if va ~= vb then return va < vb end
+                    end
+                    return na < nb
+                end)
                 local latest = versions[#versions]
                 local installs = os.dirs(path.join(latest, "*"))
                 if #installs > 0 then

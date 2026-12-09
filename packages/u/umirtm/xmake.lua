@@ -40,6 +40,6 @@ package("umirtm")
         assert(package:check_cxxsnippets({test = [[
             #include <umirtm/rtm.hh>
             void test() {}
-        ]]}, {configs = {languages = "c++23"}}))
+        ]]}, {configs = {languages = "c++26"}}))
     end)
 package_end()

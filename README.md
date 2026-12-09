@@ -158,7 +158,9 @@ broker for an external provider.
 | `arm-embedded` | meta | Generic ARM embedded build automation (rules, plugins, databases). Toolchains are explicit consumer dependencies |
 | `clang-arm` | toolchain | ARM LLVM Embedded Toolchain for Arm |
 | `gcc-arm` | toolchain | ARM GNU Toolchain (GCC) |
+| `riscv32-esp` | toolchain | Espressif RISC-V GCC Toolchain (ESP32-P4/C3/C6/H2) |
 | `renode` | binary | Renode hardware emulator |
+| `phc` | plugin | Package Health Check and automated toolchain updater (`xmake phc`) |
 | `pyocd` | binary | PyOCD debug probe interface (python3 + venv) |
 | `python3` | binary | System Python venv wrapper |
 | `umibench` | library (headeronly) | UMI benchmark framework |

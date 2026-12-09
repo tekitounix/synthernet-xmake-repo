@@ -23,6 +23,7 @@ package("arm-embedded")
     add_versions("0.1.9", "dummy")
     add_versions("0.1.10", "dummy")
     add_versions("0.2.0", "dummy")
+    add_versions("0.3.0", "dummy")
     
     
     on_load(function (package)
