@@ -46,8 +46,8 @@ jobs:
 
       - name: Validate registry and generated xmake.lua parity
         run: |
-          xmake phc -r "${PHC_DIR}/registry/packages.lua" --packages-dir "${PACKAGES_DIR}" validate
-          xmake phc -r "${PHC_DIR}/registry/packages.lua" --packages-dir "${PACKAGES_DIR}" -n generate | tee gen.txt
+          xmake phc -r "${PHC_DIR}/registry/packages.lua" --packages-dir="${PACKAGES_DIR}" validate
+          xmake phc -r "${PHC_DIR}/registry/packages.lua" --packages-dir="${PACKAGES_DIR}" -n generate | tee gen.txt
           if grep -q "would be updated\|would be created" gen.txt; then
             echo "::error::Generated xmake.lua out of date. Run 'xmake phc generate'."
             exit 1
@@ -73,7 +73,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_PACKAGE: ${{ inputs.package }}
         run: |
-          ARGS=(-r "${PHC_DIR}/registry/packages.lua" --packages-dir "${PACKAGES_DIR}")
+          ARGS=(-r "${PHC_DIR}/registry/packages.lua" --packages-dir="${PACKAGES_DIR}")
           if [ -n "${INPUT_PACKAGE}" ]; then
             ARGS+=(-p "${INPUT_PACKAGE}")
           fi
