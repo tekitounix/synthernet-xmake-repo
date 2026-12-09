@@ -12,7 +12,7 @@ toolchain("gcc-arm")
     set_toolset("strip", "arm-none-eabi-strip")
     set_toolset("ranlib", "arm-none-eabi-ranlib")
     set_toolset("objcopy", "arm-none-eabi-objcopy")
-    set_toolset("as", "arm-none-eabi-as")
+    set_toolset("as", "arm-none-eabi-gcc")
     
     on_load(function (toolchain)
         -- Try official approach first using toolchain:packages()
